@@ -1,0 +1,12 @@
+import os
+
+ENTRY = 'Classic Soft Omelette (1 serving) — 3 eggs, 15g butter, 1 tbsp milk, 30g grated Gruyère, salt, pepper, chives. 1) Whisk eggs, milk, salt 30s until just combined. 2) Melt butter in a 20cm nonstick pan on medium-low until foaming, ~1 min. 3) Pour in eggs; stir gently with a spatula 60-90s, shaking the pan. 4) While top is still glossy and wet, add cheese, fold in thirds, slide onto a warm plate. Total ~4 min. Variations: A) Add 40g sautéed mushrooms and spinach before folding. B) Swap Gruyère for 2 tbsp crumbled feta and diced tomato. Tips: 1) Room-temperature eggs cook evenly. 2) Low heat prevents rubberiness; pull while wet. 3) Foaming, not browned, butter is your cue.'
+
+def main():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(ENTRY)
+
+if __name__ == "__main__":
+    main()
